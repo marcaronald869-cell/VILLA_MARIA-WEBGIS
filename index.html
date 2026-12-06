@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebGIS | Villa María del Triunfo</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">GIS</div>
+      <div><strong>VILLA MARÍA DEL TRIUNFO</strong><small>Sistema de información geográfica distrital</small></div>
+    </div>
+    <div class="top-actions"><span class="status"><i></i> Datos geográficos locales</span><button id="btnInicio" class="btn btn-light" type="button">Vista inicial</button></div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="intro"><p class="eyebrow">VISOR GEOGRÁFICO</p><h1>Mapa distrital</h1><p>Consulta los equipamientos y espacios públicos registrados en las capas geográficas.</p></section>
+
+      <section class="search-box">
+        <label for="buscador">Buscar en los datos</label>
+        <div class="search-row"><input id="buscador" type="search" placeholder="Nombre, dirección o atributo…"><button id="btnBuscar" type="button" aria-label="Buscar">⌕</button></div>
+        <small id="resultadoBusqueda">Escribe un término y presiona Enter.</small>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title"><h2>Capas geográficas</h2><button id="btnTodas" class="text-btn" type="button">Mostrar todas</button></div>
+        <div class="layer-list">
+          <label class="layer-item"><input type="checkbox" data-layer="colegios" checked><img src="img/colegios.svg" alt="Icono de colegios"><span>Colegios</span><b id="count-colegios">…</b></label>
+          <label class="layer-item"><input type="checkbox" data-layer="comisarias" checked><img src="img/comisarias.svg" alt="Icono de comisarías"><span>Comisarías</span><b id="count-comisarias">…</b></label>
+          <label class="layer-item"><input type="checkbox" data-layer="espacios_publicos" checked><img src="img/espacios_publicos.svg" alt="Icono de espacios públicos"><span>Espacios públicos</span><b id="count-espacios_publicos">…</b></label>
+          <label class="layer-item"><input type="checkbox" data-layer="hospitales" checked><img src="img/hospitales.svg" alt="Icono de hospitales"><span>Hospitales</span><b id="count-hospitales">…</b></label>
+          <label class="layer-item"><input type="checkbox" data-layer="mercados" checked><img src="img/mercados.svg" alt="Icono de mercados"><span>Mercados</span><b id="count-mercados">…</b></label>
+          <label class="layer-item"><input type="checkbox" data-layer="parques" checked><img src="img/parques.svg" alt="Icono de parques"><span>Parques</span><b id="count-parques">…</b></label>
+        </div>
+      </section>
+
+      <section class="panel summary"><div class="panel-title"><h2>Resumen de datos</h2></div><div class="stats"><div><span id="totalRegistros">0</span><small>registros cargados</small></div><div><span>6</span><small>capas disponibles</small></div></div></section>
+      <section class="hint"><strong>Cómo consultar</strong><p>Activa o desactiva las capas con las casillas. Selecciona un símbolo en el mapa para consultar sus atributos.</p></section>
+      <footer>Fuente: archivos GeoJSON suministrados para el proyecto. Verifica su vigencia y precisión antes de utilizarlos para decisiones oficiales.</footer>
+    </aside>
+
+    <section class="map-area"><div id="map" aria-label="Mapa interactivo de Villa María del Triunfo"></div><div class="map-caption"><span class="legend-dot"></span> Selecciona un elemento para ver sus datos</div><div id="toast" class="toast" role="status"></div></section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/mapa.js"></script>
+</body>
+</html>
